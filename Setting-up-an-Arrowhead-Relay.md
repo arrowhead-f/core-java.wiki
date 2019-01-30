@@ -20,11 +20,11 @@ The Erlang/OTP and RabbitMQ packages will be installed from the repositories of 
 
 We add the bintray repository to apt by creating a new file in `/etc/apt/sources.list.d/`:
 
-2. sudo nano /etc/apt/sources.list.d/bintray.erlang.list
+2. `sudo nano /etc/apt/sources.list.d/bintray.erlang.list`
 
 And copy paste the following line into this new file:
 
-3. deb https://dl.bintray.com/rabbitmq/debian bionic erlang
+3. `deb https://dl.bintray.com/rabbitmq/debian bionic erlang`
 
 Save the file and exit by pressing CTRL+X -> Y -> Enter.
 
