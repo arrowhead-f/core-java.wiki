@@ -22,7 +22,7 @@ We add the bintray repository to apt by creating a new file in `/etc/apt/sources
 
 2. `sudo nano /etc/apt/sources.list.d/bintray.erlang.list`
 
-And copy paste the following line into this new file:
+And copy-paste the following line into this new file:
 
 3. `deb https://dl.bintray.com/rabbitmq/debian bionic erlang`
 
@@ -30,11 +30,28 @@ Save the file and exit by pressing CTRL+X -> Y -> Enter.
 
 Here the 1st parameter is the code name for the Linux distribution (bionic for Ubuntu 18.04), the 2nd parameter (erlang) specifies the erlang version (the latest in this case). 
 
-Finally we can install the Erlang Package:
+Finally we can install the Erlang package:
 
 4. `sudo apt-get update && sudo apt-get install erlang-nox`
 
 ### Installing RabbitMQ 
+Installing the RabbitMQ server has similar steps. Create a file for the RabbitMQ repository in apt:
+
+1. `sudo nano /etc/apt/sources.list.d/bintray.rabbitmq.list`
+
+Copy-paste the following line into the file:
+
+2. `deb https://dl.bintray.com/rabbitmq-erlang/debian bionic main`
+
+Save the file and exit by pressing CTRL+X -> Y -> Enter.
+
+Next up: 
+
+3. `echo "deb https://dl.bintray.com/rabbitmq/debian bionic main" | sudo tee /etc/apt/sources.list.d/bintray.rabbitmq.list`
+
+And finally:
+
+4. `sudo apt-get update && sudo apt-get install rabbitmq-server`
 
 # Management
 
