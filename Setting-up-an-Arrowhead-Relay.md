@@ -58,8 +58,9 @@ RabbitMQ automatically starts as a daemon service when the installation is done.
 # Management
 The RabbitMQ service can be started/stopped as any other service on Ubuntu:
 
-`service rabbitmq-server start`
-`service rabbitmq-server stop`
+`sudo service rabbitmq-server start`
+
+`sudo service rabbitmq-server stop`
 
 To enable a web based management UI, enter the following command:
 `sudo rabbitmq-plugins enable rabbitmq_management`
