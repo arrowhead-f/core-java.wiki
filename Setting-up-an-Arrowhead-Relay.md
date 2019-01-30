@@ -74,6 +74,11 @@ To have an administrator user that can log into this management UI, issue the fo
 
 3. `sudo rabbitmqctl set_permissions -p / [newuser] ".*" ".*" ".*"` (Gives the new user full control of exchanges / queues)
 
+More information about the capabilities of the management UI can be found [here](http://www.rabbitmq.com/management.html).
+
+There are also command line tools available for broker management, more about them [here](http://www.rabbitmq.com/cli.html).
+
+## Using the RabbitMQ message broker as a relay in Arrowhead
 
 # TLS Configuration
 
