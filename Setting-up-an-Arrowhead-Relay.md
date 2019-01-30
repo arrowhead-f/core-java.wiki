@@ -70,9 +70,9 @@ To have an administrator user that can log into this management UI, issue the fo
 
 1. `sudo rabbitmqctl add_user [newuser] [password]` (Create a new user for authenticated connections)
 
-2. `sudo rabbitmqctl set_user_tags [newuser] administrator`
+2. `sudo rabbitmqctl set_user_tags [newuser] administrator` (Gives the new user administrator privileges)
 
-3. `sudo rabbitmqctl set_permissions -p / [newuser] ".*" ".*" ".*"`
+3. `sudo rabbitmqctl set_permissions -p / [newuser] ".*" ".*" ".*"` (Gives the new user full control of exchanges / queues)
 
 
 # TLS Configuration
