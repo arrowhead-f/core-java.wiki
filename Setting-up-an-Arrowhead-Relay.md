@@ -15,12 +15,15 @@ The RabbitMQ site has detailed [installation guides](http://www.rabbitmq.com/dow
 RabbitMQ has a dependency called Erlang/OTP that has to be manually installed. Some Linux distributions come with Erlang already installed, but these are usually old verions, and does not meet the requirements of the latest RabbitMQ brokers.
 
 The Erlang/OTP and RabbitMQ packages will be installed from the repositories of the RabbitMQ team, so the first step is to add their signing key to `apt-key`:
+
 1. `sudo apt-key adv --keyserver "hkps.pool.sks-keyservers.net" --recv-keys "0x6B73A36E6026DFCA"`
 
 We add the bintray repository to apt by creating a new file in `/etc/apt/sources.list.d/`:
+
 2. sudo nano /etc/apt/sources.list.d/bintray.erlang.list
 
 And copy paste the following line into this new file:
+
 3. deb https://dl.bintray.com/rabbitmq/debian bionic erlang
 
 Save the file and exit by pressing CTRL+X -> Y -> Enter.
