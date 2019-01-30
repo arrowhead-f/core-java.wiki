@@ -69,7 +69,9 @@ By default (after it was enabled) the UI is available at `http://{node-hostname}
 To have an administrator user that can log into this management UI, issue the following commands:
 
 `sudo rabbitmqctl add_user [newuser] [password]`         # Create a new user for authenticated connections
+
 `sudo rabbitmqctl set_user_tags [newuser] administrator`    # Gives the new user administrator privileges
+
 `sudo rabbitmqctl set_permissions -p / [newuser] ".*" ".*" ".*"`    # Gives the new user full control of exchanges / queues
 
 
