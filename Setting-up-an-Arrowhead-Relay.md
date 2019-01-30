@@ -9,6 +9,7 @@ This guide will show you:
 * RabbitMQ management options
 
 # Installation
+The RabbitMQ site has detailed [installation guides](http://www.rabbitmq.com/download.html) for major Linux distributions, Mac OS and Windows. This guide will go over the [Debian installation](http://www.rabbitmq.com/install-debian.html), showing the simplest way one can install RabbitMQ on Ubuntu 18.04.
 
 # TLS Configuration
 
