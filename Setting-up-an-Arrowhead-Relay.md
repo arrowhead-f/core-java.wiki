@@ -30,8 +30,8 @@ Save the file and exit by pressing CTRL+X -> Y -> Enter.
 
 Here the 1st parameter is the code name for the Linux distribution (bionic for Ubuntu 18.04), the 2nd parameter (erlang) specifies the erlang version (the latest in this case). 
 
-# TLS Configuration
-
 # Management
+
+# TLS Configuration
 
 # Alternative Options
