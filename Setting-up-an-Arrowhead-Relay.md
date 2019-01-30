@@ -30,6 +30,12 @@ Save the file and exit by pressing CTRL+X -> Y -> Enter.
 
 Here the 1st parameter is the code name for the Linux distribution (bionic for Ubuntu 18.04), the 2nd parameter (erlang) specifies the erlang version (the latest in this case). 
 
+Finally we can install the Erlang Package:
+
+4. `sudo apt-get update && sudo apt-get install erlang-nox`
+
+### Installing RabbitMQ 
+
 # Management
 
 # TLS Configuration
