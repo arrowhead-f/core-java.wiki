@@ -53,7 +53,21 @@ And finally:
 
 4. `sudo apt-get update && sudo apt-get install rabbitmq-server`
 
+RabbitMQ automatically starts as a daemon service when the installation is done. 
+
 # Management
+The RabbitMQ service can be started/stopped as any other service on Ubuntu:
+
+`service rabbitmq-server start`
+`service rabbitmq-server stop`
+
+To enable a web based management UI, enter the following command:
+`sudo rabbitmq-plugins enable rabbitmq_management`
+
+By default (after it was enabled) the UI is available at `http://{node-hostname}:15672`.
+
+To have an administrator user that can log into this management UI, issue the following commands:
+
 
 # TLS Configuration
 
