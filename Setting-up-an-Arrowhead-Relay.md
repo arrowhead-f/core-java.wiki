@@ -97,7 +97,19 @@ If the Gatekeeper is in secure mode (using TLS), then it will only use secure re
 
 2. Calling the correct [Gatekeeper REST endpoint](https://github.com/arrowhead-f/core-java/blob/develop/gatekeeper/src/main/java/eu/arrowhead/core/gatekeeper/GatekeeperApi.java#L240)
 
-Example payload for the request (POST @ 
+Example payload for the request (POST @ /gatekeeper/mgmt/brokers):
+`[`
+  `{`
+    `"address": "my.host.com",`
+    `"port": 5672,`
+    `"secure": false`
+  `},`
+  `{`
+    `"address": "my.host.com",`
+    `"port": 5671,`
+    `"secure": true`
+  `}`
+`]`
 
 
 
