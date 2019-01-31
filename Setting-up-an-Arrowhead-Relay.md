@@ -128,6 +128,9 @@ ssl_options.cacertfile           = /etc/rabbitmq/cert/master_arrowhead_cert.pem
 ssl_options.certfile             = /etc/rabbitmq/cert/broker.pem
 ssl_options.keyfile              = /etc/rabbitmq/cert/broker.key
 ```
+The test certificates listed here can be found here: https://github.com/arrowhead-f/core-java/tree/develop/certificates/broker
+
+Download them, and place them inside the folder at `/etc/rabbitmq/cert`. 
 
 # Alternative Options
 Right now the Gateway Core System uses the RabbitMQ AMQP client, but there are other message brokers that could be considered. Namely we need to examine if ActiveMQ is sufficiently capable or not for the Arrowhead Framework. Both the broker installation process and client codes are much more simple for this message broker, which is an important point of view for the project.
