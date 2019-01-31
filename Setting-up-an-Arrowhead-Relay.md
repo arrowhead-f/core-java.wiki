@@ -116,3 +116,4 @@ Example payload for the request (POST @ /gatekeeper/mgmt/brokers):
 # TLS Configuration
 
 # Alternative Options
+Right now the Gateway Core System uses the RabbitMQ AMQP client, but there are other message brokers that could be considered. Namely we need to examine if ActiveMQ is sufficiently capable or not for the Arrowhead Framework. Both the broker installation process and client codes are much more simple for this message broker, which is an important point of view for the project.
