@@ -83,6 +83,7 @@ There are also command line tools available for broker management, more about th
 The Gatekeeper Core Systems negotiate a relay to use during Inter-Cloud Orchestration. The Gatekeeper requesting the service will send a list of relays it knows about to the receiving Gatekeeper, which will select one relay it also knows and accepts. Relay information is stored in the [Broker](https://github.com/arrowhead-f/core-java/blob/develop/core-common/src/main/java/eu/arrowhead/common/database/Broker.java) database table currently.
 
 The Broker table can look like this for example:
+
 | id  | address  | port  | is_secure  |
 |:-:|:-:|:-:|:-:|
 |  1 | arrowhead-relay.tmit.bme.hu  | 5672  | N  |
