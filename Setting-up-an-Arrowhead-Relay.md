@@ -91,6 +91,16 @@ The Broker table can look like this for example:
 |  3 | arrowhead-relay2.tmit.bme.hu  | 5672  | N  |
 |  4 | arrowhead-relay2.tmit.bme.hu  | 5671  | Y  |
 
+If the Gatekeeper is in secure mode (using TLS), then it will only use secure relays as well, non-secure otherwise. (5672-5671 are the [default port numbers in RabbitMQ](https://www.rabbitmq.com/networking.html#ports) for insecure/secure AMQP connections. The newly installed RabbitMQ broker needs to be added to the Broker database table in order to be used by the Gatekeeper. This can be done by either:
+
+1. Adding the information directly to the database (using CLI or GUI tool)
+
+2. Calling the correct [Gatekeeper REST endpoint](https://github.com/arrowhead-f/core-java/blob/develop/gatekeeper/src/main/java/eu/arrowhead/core/gatekeeper/GatekeeperApi.java#L240)
+
+Example payload for the request (POST @ 
+
+
+
 # TLS Configuration
 
 # Alternative Options
