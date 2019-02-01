@@ -14,7 +14,7 @@ If you have a Debian packages installation of the framework already configured, 
 
 ## Using the Certificate Authority Core System (BETA)
 
-The provider and consumer client skeletons have use a `CertificateBootstrapper` class, which automatically requests a signed certificate from the Certificate Authority core system, if creating an SSL context failed with the certificates provided in the configuration file. 
+The provider and consumer client skeletons have a `CertificateBootstrapper` class, which automatically requests a signed certificate from the Certificate Authority core system, if creating an SSL context failed with the certificates provided in the configuration file. 
 
 If you want to use this feature, make sure the `cert_authority_url` property points to an URL where the CA system is running (e.g. http://127.0.0.1:8458/ca locally), and that the `secure_system_name` (provider) or `consumer_system_name` (consumer) property is modified to your application system name. The system name will determine the common name of the certificate!
 
