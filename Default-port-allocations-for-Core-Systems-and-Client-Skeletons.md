@@ -13,7 +13,7 @@ As a reference here are all the default port numbers for the HTTP servers of the
 |   Choreographer	|   	|   	|
 |   System Registry	|   	|   	|
 |   Device Registry	|   	|   	|
-|   _Provider	_|   	|   	|
-|   _Publisher	_|   	|   	|
-|   _Subscriber	_|   	|   	|
+|   _Provider_|   	|   	|
+|   _Publisher_|   	|   	|
+|   _Subscriber_|   	|   	|
 |   _Consumer_|   	|   	|
