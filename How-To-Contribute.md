@@ -1,7 +1,7 @@
 This article is a work in progress
 
 # About the Core Systems in  general
-The aim of this project and framework (in my opinion) is to provide a SOA based orchestration tool for industrial systems, like factory plants, smart buildings and other IoT based systems. The goal is to support a wide range of different systems, making Arrowhead platform independent. The framwork is divided into Core System modules, each Core System has its own role. Here is a brief summary of the currently existing and most mature Core Systems:
+The aim of this project and framework is to provide a SOA based orchestration tool for industrial systems, like factory plants, smart buildings and other IoT based systems. The goal is to support a wide range of different systems, making Arrowhead platform independent. The framwork is divided into Core System modules, each Core System has its own role. Here is a brief summary of the currently existing and most mature Core Systems:
 
 * **Service Registry**: Arrowhead Systems register and revoke the Services they offer using this Core System. The stored information also includes the http endpoint where the offered Service is accessible.
 * **Orchestrator**: Arrowhead Systems turn to the Orchestrator with Service requests if they wish to consume various Services. The initiated orchestration process returns with a single or a list of Service Providers that are suitable to the request. After orchestration, the requester System has to consume the specified Service from the specified Provider(s).
@@ -20,7 +20,7 @@ We use [semantic versioning](https://semver.org/) for the project. In practice t
 If you would like to contribute, clone the repository and submit pull requests for review.
 
 # About the code structure
-The framework is written in Java 8, and maven is used for dependency management. 
+The framework is written in Java 8, and maven is used for dependency management. There is a `common` module, which is a dependency for every Core module.
 
 # Current issues
 
