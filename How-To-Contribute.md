@@ -20,6 +20,7 @@ We use [semantic versioning](https://semver.org/) for the project. In practice t
 If you would like to contribute, clone the repository and submit pull requests for review.
 
 # About the code structure
+The framework is written in Java 8, and maven is used for dependency management. 
 
 # Current issues
 
