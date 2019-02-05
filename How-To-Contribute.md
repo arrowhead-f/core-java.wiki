@@ -20,7 +20,7 @@ We use [semantic versioning](https://semver.org/) for the project. In practice t
 If you would like to contribute, clone the repository and submit pull requests for review.
 
 # About the code structure
-The framework is written in Java 8, and maven is used for dependency management. There is a `common` module, which is a dependency for every Core module. The `common` module contains all the domain and entity classes, and other important shared classes, such as `DatabaseManager.java`. 
+The framework is written in Java 8, and Maven is used for dependency management. There is a `common` module, which is a dependency for every Core module. The `common` module contains all the domain and entity classes, and other important shared classes, such as `DatabaseManager.java`. 
 TODO
 
 # Current issues
