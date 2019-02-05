@@ -3,13 +3,14 @@ This article is a work in progress
 # About the Core Systems in  general
 The aim of this project and framework (in my opinion) is to provide a SOA based orchestration tool for industrial systems, like factory plants, smart buildings and other IoT based systems. The goal is to support a wide range of different systems, making Arrowhead platform independent. The framwork is divided into Core System modules, each Core System has its own role. Here is a brief summary of the currently existing and most mature Core Systems:
 
-* Service Registry: Arrowhead Systems register and revoke the Services they offer. Such an entry also includes the http endpoint where the offered Service is accessible.
-* Orchestrator: Arrowhead Systems turn to the Orchestrator with Service requests if they wish to consume various Services. The initiated orchestration process returns with a single one or a list of Service Providers that are suitable to the request. After orchestration, the requester System has to consume the specified Service from the specified Provider(s).
-* Authorization System: the Orchestrator queries this Core System for checking authorization information. This System stores the intra-cloud and inter-cloud access rights. It is also responsible for issuing authorization token – if needed. 
-* Gatekeeper: this Core System assists in handling all the inter-cloud orchestrational tasks among Arrowhead Local Clouds. They provide two Services for their Orchestrators: the Global Service Discovery and Inter-Cloud Negotiations services.
-* Gateway: this Core System is responsible for creating a data path between the provider and consumer Arrowhead Systems, when these systems are in different Local Clouds. The Gateway services are used by the Gatekeeper. This Core System can also provide payload encryption.
-* Event Handler: provides an MQTT-like service. Arrowhead Systems can subscribe to event types, and publish events. This Core System propagates the events to the subscribers, and can give feedback to the event publisher.
+* **Service Registry**: Arrowhead Systems register and revoke the Services they offer using this Core System. The stored information also includes the http endpoint where the offered Service is accessible.
+* **Orchestrator**: Arrowhead Systems turn to the Orchestrator with Service requests if they wish to consume various Services. The initiated orchestration process returns with a single or a list of Service Providers that are suitable to the request. After orchestration, the requester System has to consume the specified Service from the specified Provider(s).
+* **Authorization System**: the Orchestrator queries this Core System for checking authorization information. This System stores the intra-cloud and inter-cloud access rights. It is also responsible for issuing authorization token – if needed. 
+* **Gatekeeper**: this Core System assists in handling all the inter-cloud orchestrational tasks among Arrowhead Local Clouds. They provide two Services for their Orchestrators: the Global Service Discovery and Inter-Cloud Negotiations services.
+* **Gateway**: this Core System is responsible for creating a data path between the provider and consumer Arrowhead Systems, when these systems are in different Local Clouds. The Gateway services are used by the Gatekeeper. This Core System can also provide payload encryption.
+* **Event Handler**: provides an MQTT-like service. Arrowhead Systems can subscribe to event types, and publish events. This Core System propagates the events to the subscribers, and can give feedback to the event publisher.
 
+There are also many other Core Systems currently in the design phase, such as Data Manager, Choreographer, Certificate Authority, Translator, System Registry, Device Registry, etc.
 
 # Branching and versioning strategy in this repository
 
