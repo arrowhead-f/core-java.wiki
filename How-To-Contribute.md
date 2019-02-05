@@ -13,6 +13,9 @@ The aim of this project and framework (in my opinion) is to provide a SOA based 
 There are also many other Core Systems currently in the design or initial implementation phase, such as Data Manager, Choreographer, Certificate Authority, Translator, System Registry, Device Registry, etc.
 
 # Branching and versioning strategy in this repository
+The master branch always contains the latest release of the framework. Each release has its own release branch, and active development happens in the develop branch. Feature branches are usually used when a new module or bigger change is being developed, which requires multiple commits over a period of time. The last naming convention is bug fixing branches, working on fixing an issue within the code. Feature and bug fix branches should be merged into the develop branch eventually.
+
+We use [semantic versioning](https://semver.org/) for the project. In practice this means a collection of small bug fixes and improvements increase the patch number, new features or database changes increase the minor number, and non-backward compatible JSON schema changes result in increased major number.
 
 # About the code structure
 
