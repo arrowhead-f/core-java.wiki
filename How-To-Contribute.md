@@ -10,7 +10,7 @@ The aim of this project and framework (in my opinion) is to provide a SOA based 
 * **Gateway**: this Core System is responsible for creating a data path between the provider and consumer Arrowhead Systems, when these systems are in different Local Clouds. The Gateway services are used by the Gatekeeper. This Core System can also provide payload encryption.
 * **Event Handler**: provides an MQTT-like service. Arrowhead Systems can subscribe to event types, and publish events. This Core System propagates the events to the subscribers, and can give feedback to the event publisher.
 
-There are also many other Core Systems currently in the design phase, such as Data Manager, Choreographer, Certificate Authority, Translator, System Registry, Device Registry, etc.
+There are also many other Core Systems currently in the design or initial implementation phase, such as Data Manager, Choreographer, Certificate Authority, Translator, System Registry, Device Registry, etc.
 
 # Branching and versioning strategy in this repository
 
