@@ -22,16 +22,16 @@ If you would like to contribute, clone the repository and submit pull requests f
 # About the code structure
 The framework is written in Java 8, and Maven is used for dependency management. There is a `common` module, which is a dependency for every Core module. The `common` module contains all the domain and entity classes, and other important shared classes, such as `DatabaseManager.java`. Summary about the packages and important classes inside this module:
 
-* `database `package: contains all the entity classes (classes that are mapped to the database). This includes basic descriptor classes as well: `ArrowheadSystem`, `ArrowheadService`, `ArrowheadCloud`.
-* `exception `package:
-* `filter `package
-* `json `package
-* `messages `package:
-* `misc `package:
-* `web `package:
-* `ArrowheadMain `class:
-* `DatabaseManager `class:
-* `Utility `class:
+* `database`package: contains all the entity classes (classes that are mapped to the database). This includes basic descriptor classes as well: `ArrowheadSystem`, `ArrowheadService`, `ArrowheadCloud`.
+* `exception `package: has all the custom exceptions used by the code base, plus exception mappers which translate a certain type of thrown exception into a HTTP error response with our custom `ErrorMessage` payload.
+* `filter`package: the logic inside filters are either executed before or after each HTTP request is processed by the business logic. This could mean adding headers to the response for example, or doing custom access control.
+* `json`package: contains configuration for JSON de/serialization
+* `messages` package: has all the DTOs which are sent between Core Systems (and Application Systems)
+* `misc` package: helper classes not fitting in any other category
+* `web` package: has resource (or REST controller in Spring) classes for the basic descriptor classes, which provide CRUD methods. These classes are registered with the web servers if the given Core System needs to deal with the given entity class.
+* `ArrowheadMain` class:
+* `DatabaseManager` class:
+* `Utility` class:
 
 TODO
 
