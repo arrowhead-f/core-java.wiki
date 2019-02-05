@@ -17,6 +17,8 @@ The master branch always contains the latest release of the framework. Each rele
 
 We use [semantic versioning](https://semver.org/) for the project. In practice this means a collection of small bug fixes and improvements increase the patch number, new features or database changes increase the minor number, and non-backward compatible JSON schema changes result in increased major number.
 
+If you would like to contribute, clone the repository and submit pull requests for review.
+
 # About the code structure
 
 # Current issues
