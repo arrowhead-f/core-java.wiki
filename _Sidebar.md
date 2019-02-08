@@ -9,3 +9,5 @@
 [**Developing new debian package modules**](https://github.com/arrowhead-f/core-java/wiki/Developing-new-debian-package-modules)
 
 [**Setting up an Arrowhead Relay**](https://github.com/arrowhead-f/core-java/wiki/Setting-up-an-Arrowhead-Relay)
+
+[Public testbed servers at BUTE](https://github.com/arrowhead-f/core-java/wiki/Public-testbed-servers-at-BUTE)
