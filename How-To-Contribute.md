@@ -29,11 +29,11 @@ The framework is written in Java 8, and Maven is used for dependency management.
 * `messages` package: has all the DTOs which are sent between Core Systems (and Application Systems)
 * `misc` package: helper classes not fitting in any other category
 * `web` package: has resource (or REST controller in Spring) classes for the basic descriptor classes, which provide CRUD methods. These classes are registered with the web servers if the given Core System needs to deal with the given entity class.
-* `ArrowheadMain` class:
-* `DatabaseManager` class:
-* `Utility` class:
+* `ArrowheadMain` class: an abstract class that provides functionalities such as reading the command line parameters, starting the web server and registering services into the Service Registry.
+* `DatabaseManager` class: creates the database connection and provides CRUD methods for any entity type.
+* `Utility` class: contains various static utility methods.
 
-TODO
+Each Core System module has its own resource classes, defining the REST endpoints. Classes 
 
 # Current issues
 
