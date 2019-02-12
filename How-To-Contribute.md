@@ -33,8 +33,4 @@ The framework is written in Java 8, and Maven is used for dependency management.
 * `DatabaseManager` class: creates the database connection and provides CRUD methods for any entity type.
 * `Utility` class: contains various static utility methods.
 
-Each Core System module has its own resource classes, defining the REST endpoints. Classes 
-
-# Current issues
-
-# Long term plans
+Each Core System module has its own resource classes, defining the REST endpoints. Classes with a name ending with "Api" contains the REST endpoints meant for the frontend management tool application. Each Core System also has a main class overriding `ArrowheadMain`, and most modules have service classes containing business logic.
