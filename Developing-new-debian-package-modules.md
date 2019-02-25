@@ -29,7 +29,7 @@ core system exist add a postfix, like `arrowhead-serviceregistry-sql`.
     <configuration>
       <snapshotExpand>true</snapshotExpand>
       <snapshotTemplate>[YYMMddHHmm].${git.commit.id.abbrev}</snapshotTemplate>
-      <deb>target/${project.artifactId}_${revision}.deb</deb>
+      <deb>target/${project.artifactId}_${project.version}.deb</deb>
       <verbose>true</verbose>
       <controlDir>${basedir}/src/deb/control</controlDir>
       <dataSet>
@@ -73,15 +73,6 @@ The service definition file, used to start and stop the daemon (should most like
 </data>
 ```
 
-Sql files to create empty database tables:
-```xml
-<data>
-  <type>file</type>
-  <src>${project.basedir}/src/deb/create_authorization_db_empty.sql</src>
-  <dst>/usr/share/arrowhead/db/create_authorization_db_empty.sql</dst>
-</data>
-```
-
 Additional libraries specific to a core system (not found in the `pom.xml` of the common module):
 ```xml
 <data>
@@ -117,47 +108,10 @@ Group=arrowhead
 WantedBy=default.target
 ```
 
-### File: src/deb/create_SYSTEMNAME_db_empty.sql 
-
-Script to create empty MySQL tables if such is required - can be omitted if not.
-
-Note that 'DROP [...]' statements should be removed and 'IF NOT EXISTS' added to all 'CREATE [...]' statements.
-
-```mysql
-CREATE DATABASE  IF NOT EXISTS `arrowhead`;
-USE `arrowhead`;
-
-CREATE TABLE IF NOT EXISTS `inter_cloud_authorization` (
-  `id` bigint(20) NOT NULL,
-  `consumer_cloud_id` bigint(20) NOT NULL,
-  `arrowhead_service_id` bigint(20) NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `UKj4pymxepq7mf82wx7f8e4hd9b` (`consumer_cloud_id`,`arrowhead_service_id`),
-  KEY `FKsh4gbm0vs76weoq1lti6awtwf` (`arrowhead_service_id`),
-  CONSTRAINT `FKsh4gbm0vs76weoq1lti6awtwf` FOREIGN KEY (`arrowhead_service_id`) REFERENCES `arrowhead_service` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `FKsw50x8tjybx1jjrkj6aamxt8c` FOREIGN KEY (`consumer_cloud_id`) REFERENCES `arrowhead_cloud` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
-CREATE TABLE IF NOT EXISTS `intra_cloud_authorization` (
-  `id` bigint(20) NOT NULL,
-  `consumer_system_id` bigint(20) NOT NULL,
-  `provider_system_id` bigint(20) NOT NULL,
-  `arrowhead_service_id` bigint(20) NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `UK4ie5ps7a6w40iqdte0u53mw1u` (`consumer_system_id`,`provider_system_id`,`arrowhead_service_id`),
-  KEY `FKt01tq84ypy16yfpt2q9v7qn2b` (`provider_system_id`),
-  KEY `FK1nx371ky16pl2rl0f4hk3puk4` (`arrowhead_service_id`),
-  CONSTRAINT `FK1nx371ky16pl2rl0f4hk3puk4` FOREIGN KEY (`arrowhead_service_id`) REFERENCES `arrowhead_service` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `FK58r9imuaq3dy3o96w5xcxkemh` FOREIGN KEY (`consumer_system_id`) REFERENCES `arrowhead_system` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `FKt01tq84ypy16yfpt2q9v7qn2b` FOREIGN KEY (`provider_system_id`) REFERENCES `arrowhead_system` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
-```
-
 ### File: src/deb/control 
 
 Description file for the package manager. Contains an description of the system, the maintainer, and which packages
-should be installed before this one. In general, all should depend on arrowhead-common.
+should be installed before this one. In general, all should depend on arrowhead-core-common.
 
 ```
 Package: [[name]]
@@ -169,7 +123,7 @@ Maintainer: Thomas Pedersen <tp@cs.aau.dk>
 Homepage: http://www.arrowhead.eu
 Description: Arrowhead Gatekeeper System
 Distribution: development
-Depends: java-runtime-headless, virtual-mysql-server, arrowhead-common, arrowhead-serviceregistry-sql, arrowhead-authorization, arrowhead-gateway
+Depends: java-runtime-headless, virtual-mysql-server, arrowhead-core-common, arrowhead-serviceregistry-sql, arrowhead-authorization, arrowhead-gateway
 ```
 
 ### File: src/deb/postinst
@@ -226,25 +180,11 @@ exit 0
 
 The following sections should be added under configure:
 
-- Creation of MySQL databases. Functions in ahconf.sh from arrowhead-common package can be used to generate default
-  tables. Default tables (like the 'system' and 'service') should be created by all systems that need them - if they
-  already exist, nothing will be done.
+- Creation of MySQL databases. If database is used, it must start by creating the DB user by calling ah_db_user 
+  function from ahconf.sh
   
 ```bash
 echo "Configuring MySQL database..." >&2
-ah_db_logs
-ah_db_arrowhead_cloud
-ah_db_arrowhead_service
-ah_db_arrowhead_service_interface_list
-ah_db_arrowhead_system
-ah_db_hibernate_sequence
-mysql -u root < /usr/share/arrowhead/db/create_authorization_db_empty.sql
-ah_db_own_cloud
-```
-  
-- If database is used, it should also create DB user by calling ah_db_user function from ahconf.sh
-
-```bash
 ah_db_user
 ```
 
@@ -260,37 +200,6 @@ fi
 
 ```bash
 ah_cert_signed_system ${SYSTEM_NAME}
-```
-
-- Insert data into MySQL database if required (Gatekeeper currently does this)
-
-```bash
-if [ $(mysql -u root arrowhead -sse "SELECT COUNT(*) FROM arrowhead_cloud;") -eq 0 ]; then
-    pubkey64=$(\
-        keytool -export \
-            -alias ${SYSTEM_NAME} \
-            -storepass ${AH_PASS_CERT}\
-            -keystore ${SYSTEM_DIR}/${SYSTEM_NAME}.p12 \
-        | openssl x509 \
-            -inform der \
-            -pubkey \
-            -noout \
-        | tail -n +2 | head -n -1 | sed ':a;N;$!ba;s/\n//g')
-
-    mysql -u root arrowhead <<EOF
-LOCK TABLES arrowhead_cloud WRITE;
-INSERT INTO arrowhead_cloud VALUES (1,'localhost','${pubkey64}','${AH_CLOUD_NAME}','${SYSTEM_NAME}','${AH_OPERATOR}',8447,'Y');
-UNLOCK TABLES;
-EOF
-fi
-
-if [ $(mysql -u root arrowhead -sse "SELECT COUNT(*) FROM own_cloud;") -eq 0 ]; then
-    mysql -u root arrowhead <<EOF
-LOCK TABLES own_cloud WRITE;
-INSERT INTO own_cloud VALUES (1);
-UNLOCK TABLES;
-EOF
-fi
 ```
 
 - Create 'default.conf' file in this dir containing all the config values for the core system
@@ -345,7 +254,7 @@ log4j.appender.DB.URL=jdbc:mysql://127.0.0.1:3306/arrowhead
 log4j.appender.DB.user=arrowhead
 log4j.appender.DB.password=${AH_PASS_DB}
 # Set the SQL statement to be executed.
-log4j.appender.DB.sql=INSERT INTO logs VALUES(DEFAULT,'%d{yyyy-MM-dd HH:mm:ss}','%C','%p','%m')
+log4j.appender.DB.sql=INSERT INTO logs(id, date, origin, level, message) VALUES(DEFAULT,'%d{yyyy-MM-dd HH:mm:ss}','%C','%p','%m')
 # Define the layout for file appender
 log4j.appender.DB.layout=org.apache.log4j.PatternLayout
 # Disable Hibernate verbose logging
