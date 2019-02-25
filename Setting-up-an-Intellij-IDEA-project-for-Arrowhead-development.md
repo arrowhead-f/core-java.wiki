@@ -1,5 +1,3 @@
-# Setting up an Intellij IDEA project for Arrowhead development
-
 ## Creating a compound project
 
 Here I will set up a compound project, where all three java repositories can be shared in one Intellij IDEA workspace.
