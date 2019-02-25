@@ -13,3 +13,5 @@
 [**Public testbed servers at BUTE**](https://github.com/arrowhead-f/core-java/wiki/Public-testbed-servers-at-BUTE)
 
 [**How To Contribute**](https://github.com/arrowhead-f/core-java/wiki/How-To-Contribute)
+
+[**Setting up an Intellij IDEA project for Arrowhead development**](https://github.com/arrowhead-f/core-java/wiki/Setting-up-an-Intellij-IDEA-project-for-Arrowhead-development)
