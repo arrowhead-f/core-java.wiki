@@ -201,6 +201,10 @@ generate the necessary certificates and database entries. `HOST` should be the I
 the systems. It will also output the certificate/keystore password. Note,
 this script should only be used for test clouds on a clean installation.
 
+***The following two one-line commands may not work on the most recent versions of the core
+systems, due to changes in the Systemd service files. The information on adding/removing the
+`-tls` flag is correct though.***
+
 To switch to insecure mode of all core services, remove `-tls` in the service files and restart them, e.g.:
 
 `cd /etc/systemd/system/; sudo find -name arrowhead-\*.service -exec sed -i 's|^\(ExecStart=.*\) -tls$|\1|' {} \; && sudo systemctl daemon-reload && sudo systemctl restart arrowhead*.service`

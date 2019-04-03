@@ -98,7 +98,9 @@ Requires=arrowhead-serviceregistry-sql.service arrowhead-authorization.service a
 
 [Service]
 WorkingDirectory=/etc/arrowhead/systems/orchestrator
-ExecStart=/usr/bin/java -jar /usr/share/arrowhead/arrowhead-orchestrator-4.1.1-SNAPSHOT.jar -d -daemon -tls
+ExecStart=/usr/bin/java -Djava.util.logging.manager=org.apache.logging.log4j.jul.LogManager \
+                        -Dlog4j.configurationFile=log4j2.properties \
+                        -jar /usr/share/arrowhead/arrowhead-orchestrator-4.1.1-SNAPSHOT.jar -d -daemon -tls
 TimeoutStopSec=5
 Type=simple
 User=arrowhead
@@ -235,48 +237,72 @@ sr_secure_port=8443
 
 #Allow querying access to the authorization tables for application systems (true/false - only has effect in secure mode)
 enable_auth_for_cloud=false
-
-############################################
-###          LOGGING PARAMETERS          ###
-############################################
-
-# Define the root logger with appender file
-log4j.rootLogger=INFO, DB, FILE
-
-# Database related config
-# Define the DB appender
-log4j.appender.DB=org.apache.log4j.jdbc.JDBCAppender
-
-
-# Set Database URL
-log4j.appender.DB.URL=jdbc:mysql://127.0.0.1:3306/arrowhead
-# Set database user name and password
-log4j.appender.DB.user=arrowhead
-log4j.appender.DB.password=${AH_PASS_DB}
-# Set the SQL statement to be executed.
-log4j.appender.DB.sql=INSERT INTO logs(id, date, origin, level, message) VALUES(DEFAULT,'%d{yyyy-MM-dd HH:mm:ss}','%C','%p','%m')
-# Define the layout for file appender
-log4j.appender.DB.layout=org.apache.log4j.PatternLayout
-# Disable Hibernate verbose logging
-log4j.logger.org.hibernate=fatal
-
-# File related config
-# Define the file appender
-log4j.appender.FILE=org.apache.log4j.FileAppender
-# Set the name of the file
-log4j.appender.FILE.File=/var/log/arrowhead/${SYSTEM_NAME}.log
-# Set the immediate flush to true (default)
-log4j.appender.FILE.ImmediateFlush=true
-# Set the threshold to debug mode
-log4j.appender.FILE.Threshold=debug
-# Set the append to false, overwrite
-log4j.appender.FILE.Append=false
-# Define the layout for file appender
-log4j.appender.FILE.layout=org.apache.log4j.PatternLayout
-log4j.appender.FILE.layout.conversionPattern=%d{yyyy-MM-dd HH:mm:ss}, %C, %p, %m%n
 EOF
     chown root:arrowhead ${SYSTEM_DIR}/default.conf
     chmod 640 ${SYSTEM_DIR}/default.conf
+fi
+
+if [ ! -f "${SYSTEM_DIR}/log4j2.properties" ]; then
+    /bin/cat <<EOF >${SYSTEM_DIR}/log4j2.properties
+status=error
+name=PropertiesConfig
+
+filters=threshold
+
+filter.threshold.type=ThresholdFilter
+filter.threshold.level=info
+
+appenders=console,file,db
+
+appender.console.type=Console
+appender.console.name=STDOUT
+appender.console.layout.type=PatternLayout
+appender.console.layout.pattern=%d{yyyy-MM-dd HH:mm:ss}  %p  %-160m  %c{1}.%M(%F:%L)%n
+
+appender.file.type = File
+appender.file.name = LOGFILE
+appender.file.fileName=/var/log/arrowhead/service_registry_sql.log
+appender.file.layout.type=PatternLayout
+appender.file.layout.pattern=%d{yyyy-MM-dd HH:mm:ss}, %C, %p, %m%n
+appender.file.append=false
+appender.file.immediateFlush=true
+
+appender.db.type = JDBC
+appender.db.name = DB
+appender.db.connectionSource.type= DriverManager
+appender.db.connectionSource.connectionString = jdbc:mysql://127.0.0.1:3306/arrowhead
+appender.db.connectionSource.username=arrowhead
+appender.db.connectionSource.password=${AH_PASS_DB}
+appender.db.tableName = logs
+
+appender.db.columnConfigs[0].type = Column
+appender.db.columnConfigs[0].name = date
+appender.db.columnConfigs[0].pattern=%d{yyyy-MM-dd HH:mm:ss}
+appender.db.columnConfigs[0].isUnicode =false
+
+appender.db.columnConfigs[2].type = Column
+appender.db.columnConfigs[2].name = origin
+appender.db.columnConfigs[2].pattern=%C
+appender.db.columnConfigs[2].isUnicode =false
+
+appender.db.columnConfigs[3].type = Column
+appender.db.columnConfigs[3].name = level
+appender.db.columnConfigs[3].pattern=%p
+appender.db.columnConfigs[3].isUnicode =false
+
+appender.db.columnConfigs[4].type = Column
+appender.db.columnConfigs[4].name = message
+appender.db.columnConfigs[4].pattern=%m
+appender.db.columnConfigs[4].isUnicode =false
+
+rootLogger.level=info
+rootLogger.appenderRefs=stdout,file,db
+rootLogger.appenderRef.stdout.ref=STDOUT
+rootLogger.appenderRef.file.ref=LOGFILE
+rootLogger.appenderRef.db.ref=DB
+EOF
+    chown root:arrowhead ${SYSTEM_DIR}/log4j2.properties
+    chmod 640 ${SYSTEM_DIR}/log4j2.properties
 fi
 ```
 
@@ -327,6 +353,7 @@ case "$1" in
         rm -f \
             /var/log/arrowhead/${SYSTEM_NAME}.log \
             ${SYSTEM_DIR}/default.conf \
+            ${SYSTEM_DIR}/log4j2.properties \
             ${SYSTEM_DIR}/${SYSTEM_NAME}.p12
         rmdir ${SYSTEM_DIR} 2>/dev/null || true
         rmdir /var/log/arrowhead 2>/dev/null || true
