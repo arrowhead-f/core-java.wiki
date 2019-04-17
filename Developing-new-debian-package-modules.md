@@ -100,7 +100,7 @@ Requires=arrowhead-serviceregistry-sql.service arrowhead-authorization.service a
 WorkingDirectory=/etc/arrowhead/systems/orchestrator
 ExecStart=/usr/bin/java -Djava.util.logging.manager=org.apache.logging.log4j.jul.LogManager \
                         -Dlog4j.configurationFile=log4j2.properties \
-                        -jar /usr/share/arrowhead/arrowhead-orchestrator-4.1.2-SNAPSHOT.jar -d -daemon -tls
+                        -jar /usr/share/arrowhead/arrowhead-orchestrator-4.1.3-SNAPSHOT.jar -d -daemon -tls
 TimeoutStopSec=5
 Type=simple
 User=arrowhead
